@@ -17,3 +17,6 @@ Modular OCR-based Hybrid RAG pipeline built on the 10-page Asteria Astrology Sta
 ## Run
 - Full run: python3 -u main.py | tee terminal_output.txt
 - Live demo with instructor question: python3 -u main.py --ask "Your question here"
+
+## Terminal Outputs Screenshots link
+- https://docs.google.com/document/d/1klaYkBweg9F0vUH7B8ZBj4IPcQcZ4yTilfvrwbTA8WM/edit?usp=sharing

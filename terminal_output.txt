@@ -1,0 +1,128 @@
+========== STEP 0: RUN INFO ==========
+Student / team: Mansa Bhatt (2502201530048)
+Case study    : Case 1 - Asteria Astrology Startup Concept (Hybrid RAG)
+Python version: 3.14.6
+Libraries     : pymupdf==2.2, pillow==13.0.0, pytesseract==0.3.13, sentence-transformers==6.3.0, chromadb==1.5.9, rank-bm25==0.2.2, langchain-ollama==1.2.0, numpy==2.5.5
+LLM used      : qwen2.5:1.5b
+Golden set    : golden_test_set.csv
+Run started   : 2026-12-11 17:32:14
+
+===== STEP 1: LOAD & EXTRACT ==========
+File: Astrology_Startup_Concept_10_Page (1).pdf
+Pages loaded: 10
+Page | Characters extracted | Method used
+1    | 349                  | pytesseract OCR
+2    | 1713                 | pytesseract OCR
+3    | 1659                 | pytesseract OCR
+4    | 1467                 | pytesseract OCR
+5    | 1595                 | pytesseract OCR
+6    | 1685                 | pytesseract OCR
+7    | 1488                 | pytesseract OCR
+8    | 1439                 | pytesseract OCR
+9    | 2009                 | pytesseract OCR
+10   | 2194                 | pytesseract OCR
+Total characters: 15598
+
+========== STEP 2: CLEAN ==========
+Characters before cleaning: 15598
+Characters after cleaning : 14893
+Method | What was removed or fixed | Count
+Whitespace | Rejoined hyphenated line breaks and collapsed redundant spaces | 2119
+Header & Footer | Removed repeating slide deck footers | 10
+Page Number | Removed 01/10-10/10 and spaced 01 / 10-10 / 10 page counters | 10
+Duplicate Text | Deduplicated repeated lines across extracted pages | 0
+Text Normalization | Unicode NFKC, fixed OCR misreads ('Al'->'AI'), stripped symbols | 36
+Sample BEFORE (page 2, first 300 characters)
+01 / THE OPPORTUNITY  A category moving from horoscopes to conversations  The strongest signal is not that astrology is new - it is that mobile distribution, Al interfaces and existing cultural habits are reshaping how people access it.  190M+ +107% 67%  estimated India year-on-year download share o
+Sample AFTER (same page, first 300 characters)
+01 / THE OPPORTUNITY A category moving from horoscopes to conversations The strongest signal is not that astrology is new - it is that mobile distribution, AI interfaces and existing cultural habits are reshaping how people access it. 190M+ +107% 67% estimated India year-on-year download share of gl
+
+===== STEP 3: CHUNK ==========
+Method: Semantic Chunking (Sentence-Transformer cosine similarity)
+Parameters: similarity_threshold=0.45, min_chars=120, max_chars=700
+Number of chunks: 61
+Chunk length (characters): min 120 | avg 243 | max 593
+Sample chunk 1 ---
+id: C001 | metadata: page=1
+STARTUP CONCEPT * INDIA-FIRST ASTROLOGY The Science, Art & : Business ‘of the Stars A modern, trust-first astrology companion that turns * into thoughtful, personalized experiences - wit * WORKING PRODUCT CONCEPT ASTERIA REFLECT * CHOOSE - Concept & launch blueprint 11 December 202:
+Sample chunk 2 ---
+id: C002 | metadata: page=2
+01 / THE OPPORTUNITY A category moving from horoscopes to conversations The strongest signal is not that astrology is new - it is that mobile distribution, AI interfaces and existing cultural habits are reshaping how people access it. 190M+ +107% 67% estimated India year-on-year download share of global category astrology-app downloads growth downloads Jan-Nov 2026; app-store estimate, not India, Jan-Nov 2026 vs. the same period India share reported for Jan-Nov 2026.
+
+========== STEP 4: EMBED ==========
+Model: sentence-transformers/all-MiniLM-L6-v2
+Embedding dimension: 384
+Vectors created: 61
+Time taken: 0.13 s
+
+========== STEP 5: VECTOR STORE ==========
+Store: ChromaDB
+Collection / index name: asteria_astrology_chunks
+Vectors stored: 61
+Distance metric: cosine
+
+===== STEP 6: RETRIEVE ==========
+Question: What are the India astrology-app download statistics for Jan-Nov 2026 according to Sensor Tower?
+Rank | Chunk id | Score  | Dense rank | BM25 rank | RRF score
+1    | C059     | 0.7875 | 2          | 1         | 0.03252
+2    | C006     | 0.7882 | 1          | 3         | 0.03227
+3    | C002     | 0.7471 | 3          | 2         | 0.03200
+
+========== STEP 7: ANSWERS ==========
+Q1: What are the India astrology-app download statistics for Jan-Nov 2026 according to Sensor Tower?
+A1: According to Sensor Tower, India's astrology-app downloads for January-November 2026 exceeded 190 million, marking a 107% increase year-over-year. The app-store estimate for this period is not unique user counts.
+Sources: C059 (page 10), C006 (page 2), C002 (page 2)
+
+Q2: How is Asteria's freemium pricing and monetization model structured?
+A2: Asteria's freemium pricing and monetization model is structured around offering a basic service for free while charging for additional features and depth. Revenue primarily comes from repeat value, expert services, and optional depth.
+Sources: C042 (page 8), C035 (page 6), C034 (page 6)
+
+Q3 (out of scope): What is the top speed of a Ferrari SF90 Stradale?
+A3: I cannot answer this question because it is outside the scope of the Asteria Astrology Startup Concept document.
+Refused: YES (top score 0.1007, threshold 0.28)
+
+========== STEP 8: EVALUATION (K=3) ==========
+Pipeline: Naive RAG
+ID  | Hit@3 | RR   | Faithfulness | Correctness | Refusal
+G1  | 1     | 1.00 | 1            | 1           | 1
+G2  | 1     | 1.00 | 1            | 1           | 1
+G3  | 0     | 0.00 | 1            | 0           | 1
+G4  | 1     | 1.00 | 1            | 0           | 1
+G5  | 0     | 0.00 | 1            | 1           | 1
+G6  | 1     | 1.00 | 1            | 1           | 1
+G7  | 1     | 1.00 | 1            | 1           | 1
+G8  | 1     | 1.00 | 1            | 1           | 1
+G9  | 1     | 1.00 | 1            | 1           | 1
+G10 | 1     | 1.00 | 1            | 1           | 1
+G11 | 0     | 0.00 | 1            | 0           | 1
+G12 | 1     | 1.00 | 1            | 1           | 1
+G13 | N/A   | N/A  | 0            | 0           | 0
+G14 | N/A   | N/A  | 0            | 0           | 0
+G15 | N/A   | N/A  | 0            | 0           | 0
+
+Pipeline: Required
+ID  | Hit@3 | RR   | Faithfulness | Correctness | Refusal
+G1  | 1     | 0.50 | 1            | 1           | 1
+G2  | 1     | 1.00 | 1            | 1           | 1
+G3  | 0     | 0.00 | 1            | 0           | 1
+G4  | 1     | 1.00 | 1            | 0           | 1
+G5  | 1     | 0.33 | 1            | 1           | 1
+G6  | 1     | 0.33 | 1            | 1           | 1
+G7  | 1     | 1.00 | 1            | 0           | 1
+G8  | 1     | 1.00 | 1            | 1           | 1
+G9  | 1     | 1.00 | 1            | 0           | 1
+G10 | 1     | 1.00 | 1            | 1           | 1
+G11 | 1     | 1.00 | 1            | 1           | 1
+G12 | 1     | 0.33 | 1            | 1           | 1
+G13 | N/A   | N/A  | 1            | 1           | 1
+G14 | N/A   | N/A  | 1            | 1           | 1
+G15 | N/A   | N/A  | 1            | 1           | 1
+
+SUMMARY
+Pipeline  | Hit Rate @ 3 | MRR  | Answer Correctness | Faithfulness | Refusal Rate
+Naive RAG | 0.75         | 0.75 | 0.60               | 0.80         | 0.00
+Required  | 0.92         | 0.71 | 0.73               | 1.00         | 1.00
+Wrongly refused in-scope questions: Naive 0 | Required 0
+Average time per question: Naive 1.32 s | Required 1.00 s
+
+========== RUN COMPLETE: 66.76 S ==========

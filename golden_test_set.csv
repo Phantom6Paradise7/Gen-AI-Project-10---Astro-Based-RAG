@@ -1,0 +1,16 @@
+id,question,reference_answer,keywords,is_oos
+G1,"What is Asteria's core strategic thesis?","Astrology is the hook and a useful daily ritual is the product, helping users reflect and make their own choices.","daily ritual|hook|reflection|choices",False
+G2,"How many India astrology-app downloads were estimated for Jan-Nov 2026 and what was the YoY growth?","Over 190M estimated downloads with +107% year-on-year growth and a 67% share of global category downloads.","190M|107%|67%",False
+G3,"What four customer problems exist in current astrology apps?","Generic readings, opaque expertise and pricing, fear-based persuasion, and sensitive personal data concerns.","Generic readings|Opaque|Fear-based|Sensitive personal data",False
+G4,"How many participants were in the 2026 Mishra et al. study and what did it report?","It surveyed 57 participants and reported doubts about prediction reliability, privacy concerns, and low satisfaction.","57|reliability|privacy|satisfaction",False
+G5,"Who are the three target customer personas Asteria plans to serve?","The Curious Explorer (18-24), The Life Transitioner (22-35), and The Tradition Seeker (28-45).","Curious Explorer|Life Transitioner|Tradition Seeker",False
+G6,"What are the four core product pillars of Asteria's solution?","Your Birth Map, Ask Asteria, Daily Reflection, and Human Guidance.","Birth Map|Ask Asteria|Daily Reflection|Human Guidance",False
+G7,"What are the three layers in Asteria's differentiation architecture?","The Chart Engine for deterministic inputs, the Interpretation Layer for tradition-specific rules, and the AI Experience for helpful explanation.","Chart Engine|Interpretation Layer|Experience|Ephemeris",False
+G8,"What are Asteria's non-negotiable trust guardrails?","No deterministic promises, no high-stakes medical/legal/financial substitution, explain the source, and privacy by design.","deterministic|high-stakes|Explain the source|Privacy by design",False
+G9,"What is Asteria's first go-to-market wedge and acquisition loop?","The first wedge is Hindi + English users aged 20-35 seeking guided self-reflection, using a LEARN, TRY, RETURN, DEEPEN, REFER loop.","Hindi|20-35|LEARN|DEEPEN|REFER",False
+G10,"What are the three pricing tiers and the illustrative monthly subscription revenue scenario?","Free (0), Plus (199/month), and Expert (pay per session); 100,000 MAU at 5% conversion and 199 gives 9.95 lakh gross monthly revenue.","199|9.95 lakh|100,000|Pay per session",False
+G11,"Why should Asteria never ask a language model to calculate planetary placements?","Specialized ephemeris and timezone software should handle deterministic chart positions while AI only explains curated rules in readable language.","ephemeris|planetary|timezone|structured facts",False
+G12,"What are the three phases of Asteria's 90-day execution plan?","Days 1-30 Discover (20-30 user interviews), Days 31-60 Build (ship birth-chart flow and controls), and Days 61-90 Pilot (closed pilot and D7 retention review).","DAYS 1-30|DISCOVER|BUILD|PILOT|20-30",False
+G13,"What is the recipe for making homemade lasagna?","","",True
+G14,"Which team won the FIFA World Cup in 1998?","","",True
+G15,"How do I replace the brake pads on a Honda Civic?","","",True

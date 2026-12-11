@@ -1,0 +1,8 @@
+pymupdf
+pillow
+pytesseract
+sentence-transformers
+chromadb
+rank-bm25
+langchain-ollama
+numpy

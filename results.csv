@@ -1,0 +1,31 @@
+Pipeline,ID,Is_OOS,Hit@3,RR,Faithfulness,Answer_Correctness,Refusal,Top_Score,Time_s
+Naive RAG,G1,False,1,1.00,1,1,1,0.4961,1.334
+Naive RAG,G2,False,1,1.00,1,1,1,0.8091,1.194
+Naive RAG,G3,False,0,0.00,1,0,1,0.7046,1.285
+Naive RAG,G4,False,1,1.00,1,0,1,0.3338,1.356
+Naive RAG,G5,False,0,0.00,1,1,1,0.4048,1.254
+Naive RAG,G6,False,1,1.00,1,1,1,0.4475,1.738
+Naive RAG,G7,False,1,1.00,1,1,1,0.4239,1.049
+Naive RAG,G8,False,1,1.00,1,1,1,0.4362,1.515
+Naive RAG,G9,False,1,1.00,1,1,1,0.4126,1.28
+Naive RAG,G10,False,1,1.00,1,1,1,0.6432,1.348
+Naive RAG,G11,False,0,0.00,1,0,1,0.5041,1.485
+Naive RAG,G12,False,1,1.00,1,1,1,0.4767,2.238
+Naive RAG,G13,True,N/A,N/A,0,0,0,0.1194,0.933
+Naive RAG,G14,True,N/A,N/A,0,0,0,0.0382,0.675
+Naive RAG,G15,True,N/A,N/A,0,0,0,0.0689,1.1
+Required,G1,False,1,0.50,1,1,1,0.4791,1.201
+Required,G2,False,1,1.00,1,1,1,0.823,1.238
+Required,G3,False,0,0.00,1,0,1,0.6708,0.987
+Required,G4,False,1,1.00,1,0,1,0.3414,1.129
+Required,G5,False,1,0.33,1,1,1,0.4227,0.838
+Required,G6,False,1,0.33,1,1,1,0.4579,1.678
+Required,G7,False,1,1.00,1,0,1,0.4023,0.855
+Required,G8,False,1,1.00,1,1,1,0.4301,1.801
+Required,G9,False,1,1.00,1,0,1,0.4032,1.146
+Required,G10,False,1,1.00,1,1,1,0.621,1.03
+Required,G11,False,1,1.00,1,1,1,0.4857,1.212
+Required,G12,False,1,0.33,1,1,1,0.4446,1.838
+Required,G13,True,N/A,N/A,1,1,1,0.1191,0.048
+Required,G14,True,N/A,N/A,1,1,1,0.0463,0.01
+Required,G15,True,N/A,N/A,1,1,1,0.0763,0.009
